@@ -40,7 +40,7 @@ export const FAQS = [
   ['What is a one-way cab?', 'You pay only for the distance from pickup to drop. You are not charged for the driver\'s empty return trip, so long-distance travel costs far less than a round trip.'],
   ['What is included in the fare?', 'Fuel, driver, base fare and GST are included. Tolls, state taxes, parking and night halt charges are extra unless confirmed in writing on WhatsApp.'],
   ['Is the fare shown final?', 'The website shows an estimate based on approximate road distance. Our team confirms the final fare on WhatsApp before your trip is confirmed.'],
-  ['How do I cancel or reschedule?', 'Message us on WhatsApp at least 6 hours before pickup for free changes. Late cancellations may attract a small fee.'],
+  ['How do I cancel or reschedule?', 'Cancellation is free for requests made at least 1 hour before pickup. For later changes, contact our team on WhatsApp to confirm any applicable charges.'],
   ['Do you provide outstation round trips?', 'Yes. Round trips are billed on a minimum of 250 km per day. Select Round Trip and add your return date.'],
   ['Are your drivers verified?', 'Every driver has a valid licence, police verification and training in safe highway driving.'],
 ]

@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html { scroll-behavior: smooth; }
+body { @apply font-sans text-ink bg-white antialiased; }
+.hero-surface { background: radial-gradient(ellipse at 83% 8%, rgba(255,190,0,.18), transparent 32%), linear-gradient(135deg,#111827 0%,#182331 55%,#111827 100%); position: relative; overflow: hidden; }
+.hero-surface::after { content:""; position:absolute; pointer-events:none; inset:0 0 0 42%; background:linear-gradient(90deg,#111827 0%,transparent 42%),linear-gradient(0deg,rgba(17,24,39,.92),transparent 38%),url('/cab.jpeg') center/cover; opacity:.42; }
+.hero-surface > div { position:relative; z-index:1; }
+.booking-wrap { border-radius:1.25rem; box-shadow:0 28px 70px rgba(0,0,0,.32); }
+.service-image { min-height:220px; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; padding:1.25rem; background-position:center; background-size:cover; position:relative; isolation:isolate; }
+.service-image::before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(0deg,rgba(12,16,23,.78),rgba(12,16,23,.04) 75%); }
+.service-card { transition:transform .22s ease,box-shadow .22s ease; }
+.service-card:hover .service-image { background-size:auto 112%; }
+.promo-banner { background:#f6f7f9; }
+.promo-banner img { display:block; aspect-ratio:2 / 1; }
+.trust-banner { display:block; }
+@media(max-width:767px) { .hero-surface::after { inset:0; opacity:.18; background-position:center; } }
+.field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20; }
+.btn { @apply inline-flex items-center justify-center rounded-lg bg-brand px-5 py-3 text-sm font-extrabold text-ink hover:bg-yellow-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

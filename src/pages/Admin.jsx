@@ -34,26 +34,6 @@ function AdminLoginLayout({ children }) {
   )
 }
 
-function SupabaseSetupNotice() {
-  return (
-    <div className="flex min-h-full flex-col justify-center py-4">
-      <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-amber-700">Setup required</p>
-      <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950">Admin login isn’t configured</h2>
-      <p className="mt-3 text-sm leading-6 text-slate-600">The deployed site can’t find its public Supabase connection settings, so sign-in is unavailable.</p>
-      <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
-        <p className="font-bold">In Vercel, open Settings → Environment Variables and add:</p>
-        <ul className="mt-2 list-disc space-y-1 pl-5">
-          <li><code>VITE_SUPABASE_URL</code></li>
-          <li><code>VITE_SUPABASE_ANON_KEY</code></li>
-        </ul>
-        <p className="mt-3">Apply them to Production, save, then redeploy so Vite can include them in the build.</p>
-      </div>
-      <p className="mt-4 text-xs leading-5 text-slate-500">Use the public anon/publishable key only. Never put a Supabase service-role or secret key in a browser app.</p>
-      <Link to="/" className="btn mt-6 w-full !rounded-xl !py-3">Back to website</Link>
-    </div>
-  )
-}
-
 function useAdminSession() {
   const [session, setSession] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -83,7 +63,9 @@ export function AdminLogin() {
 
   if (!supabase) return (
     <AdminLoginLayout>
-      <SupabaseSetupNotice />
+      <div className="mt-8 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+        Add your Supabase keys in <code>.env</code> (see .env.example) to use the admin panel.
+      </div>
     </AdminLoginLayout>
   )
   if (loading) return (
@@ -146,7 +128,7 @@ export default function Admin() {
   }
   useEffect(() => { if (session) load() }, [session, tab])
 
-  if (!supabase) return <AdminLoginLayout><SupabaseSetupNotice /></AdminLoginLayout>
+  if (!supabase) return <p className="p-10">Add your Supabase keys in <code>.env</code> (see .env.example) to use the admin panel.</p>
   if (loading) return <p className="p-10">Checking admin login...</p>
   if (!session) return <Navigate to="/admin/login" replace />
 

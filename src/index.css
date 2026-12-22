@@ -6,4 +6,10 @@ body { @apply font-sans text-ink bg-white antialiased; }
 .hero-surface { background: radial-gradient(ellipse at 83% 8%, rgba(255,190,0,.18), transparent 32%), linear-gradient(135deg,#111827 0%,#182331 55%,#111827 100%); }
 .field { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20; min-height:2.75rem; }
 .btn { @apply inline-flex items-center justify-center rounded-lg bg-brand px-5 py-3 text-sm font-extrabold text-ink hover:bg-yellow-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60; }
+.whatsapp-action { background-color: #25D366; color: #fff; }
+.whatsapp-action:hover { background-color: #1DA851; }
+.whatsapp-action:focus-visible { outline-color: #25D366; }
+.call-action { background-color: #22c55e; color: #fff; }
+.call-action:hover { background-color: #16a34a; }
+.call-action:focus-visible { outline-color: #22c55e; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

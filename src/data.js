@@ -3,13 +3,13 @@ export const PHONE_DISPLAY = '+91 81780 10713'
 export const waLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`
 
 export const VEHICLES = [
-  { name: 'WagonR / Swift', rate: 12, seats: 4, bags: 2, type: 'Hatchback', note: 'Best for solo or couple trips' },
-  { name: 'Dzire / Amaze', rate: 14, seats: 4, bags: 3, type: 'Sedan', note: 'Comfortable sedan for families of 4' },
-  { name: 'Ertiga / Rumion', rate: 16, seats: 6, bags: 3, type: 'SUV / MUV', note: 'Spacious 6-seater for family trips' },
-  { name: 'Innova Crysta', rate: 22, seats: 7, bags: 4, type: 'Premium SUV', note: 'Premium comfort on long highways' },
-  { name: 'Innova Hycross', rate: 25, seats: 7, bags: 4, type: 'Premium Hybrid', note: 'Latest hybrid, top-class ride' },
-  { name: 'Tempo Traveller', rate: 30, seats: 12, bags: 8, type: 'Group Van', note: 'Groups, weddings and pilgrimages' },
-  { name: 'Urbania', rate: 35, seats: 15, bags: 10, type: 'Luxury Van', note: 'Luxury group travel, 15 seats' },
+  { name: 'WagonR / Swift', image: '/wagonr.jpeg', rate: 12, seats: 4, bags: 2, type: 'Hatchback', note: 'Best for solo or couple trips' },
+  { name: 'Dzire / Amaze', image: '/dzire.jpeg', rate: 14, seats: 4, bags: 3, type: 'Sedan', note: 'Comfortable sedan for families of 4' },
+  { name: 'Ertiga / Rumion', image: '/instacabcar.jpeg', rate: 16, seats: 6, bags: 3, type: 'SUV / MUV', note: 'Spacious 6-seater for family trips' },
+  { name: 'Innova Crysta', image: '/innova.jpeg', rate: 22, seats: 7, bags: 4, type: 'Premium SUV', note: 'Premium comfort on long highways' },
+  { name: 'Innova Hycross', image: '/hycross.jpeg', rate: 25, seats: 7, bags: 4, type: 'Premium Hybrid', note: 'Latest hybrid, top-class ride' },
+  { name: 'Tempo Traveller', image: '/tempotraveller.jpeg', rate: 30, seats: 12, bags: 8, type: 'Group Van', note: 'Groups, weddings and pilgrimages' },
+  { name: 'Urbania', image: '/urbania.jpeg', rate: 35, seats: 15, bags: 10, type: 'Luxury Van', note: 'Luxury group travel, 15 seats' },
 ]
 
 // [name, lat, lng]

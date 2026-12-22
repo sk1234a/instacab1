@@ -86,7 +86,7 @@ export default function Home() {
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           {VEHICLES.map((car) => (
             <article key={car.name} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <img src="/car.jpeg" alt="Instacab fleet vehicle" className="h-28 w-full object-cover sm:h-40" loading="lazy" />
+              <img src={car.image} alt={`${car.name} cab`} className="h-28 w-full object-cover sm:h-40" loading="lazy" />
               <div className="p-3 sm:p-4">
                 <p className="text-xs font-bold uppercase tracking-wide text-slate-500">{car.type}</p>
                 <h3 className="mt-1 text-base font-extrabold sm:text-lg">{car.name}</h3>
@@ -147,15 +147,18 @@ export default function Home() {
             <article className="rounded-xl bg-white p-5">
               <h3 className="font-extrabold">No booking charge</h3>
               <p className="mt-2 text-sm text-slate-600">Request a cab without an upfront booking fee. Your trip fare is separate.</p>
+              <img src="/verified.jpeg" alt="Verified drivers" className="mt-4 h-auto w-full rounded-xl" loading="lazy" />
             </article>
             <article className="rounded-xl bg-white p-5">
               <h3 className="font-extrabold">Chardham cab packages</h3>
               <p className="mt-2 text-sm text-slate-600">Ask our team about a cab and itinerary for your Chardham journey.</p>
               <a href={waLink('Hi Instacab, please share details of your Chardham cab packages.')} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 items-center text-sm font-extrabold text-ink hover:text-brand">Ask on WhatsApp <span className="ml-1" aria-hidden="true">→</span></a>
+              <img src="/details.jpeg" alt="Fare details upfront" className="mt-4 h-auto w-full rounded-xl" loading="lazy" />
             </article>
             <article className="rounded-xl bg-white p-5">
               <h3 className="font-extrabold">Free cancellation</h3>
               <p className="mt-2 text-sm text-slate-600">Request cancellation up to 1 hour before your trip for free cancellation.</p>
+              <img src="/cancel.jpeg" alt="Free cancellation up to one hour before your trip" className="mt-4 h-auto w-full rounded-xl" loading="lazy" />
             </article>
           </div>
         </div>
@@ -164,11 +167,13 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-4 py-10 md:py-14">
         <h2 className="text-2xl font-extrabold md:text-3xl">What sets Instacab apart?</h2>
         <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {['Clean and hygienic cars', 'Transparent billing', 'Expert chauffeurs', '2,500+ city network'].map((benefit) => (
-            <div key={benefit} className="rounded-xl border border-slate-200 p-4">
-              <p className="font-extrabold">{benefit}</p>
-              {benefit === '2,500+ city network' && <p className="mt-1 text-xs text-slate-600">Availability depends on the route; check your pickup and drop cities above.</p>}
-            </div>
+          {[
+            ['Clean and hygienic cars', '/clean.jpeg'],
+            ['Transparent billing', '/billing.jpeg'],
+            ['Expert chauffeurs', '/expert.jpeg'],
+            ['City network', '/city.jpeg'],
+          ].map(([benefit, image]) => (
+            <img key={benefit} src={image} alt={benefit} className="h-auto w-full rounded-xl" loading="lazy" />
           ))}
         </div>
       </section>
@@ -203,13 +208,12 @@ export default function Home() {
           <h2 className="text-2xl font-extrabold md:text-3xl">How to book</h2>
           <ol className="mt-6 grid gap-4 sm:grid-cols-3">
             {[
-              'Choose pickup, drop, date, time and car.',
-              'Check your approximate fare and trip details.',
-              'Share your contact details and confirm on WhatsApp.',
-            ].map((step, index) => (
-              <li key={step} className="rounded-xl border border-white/15 bg-white/5 p-5">
-                <span className="text-2xl font-extrabold text-brand">0{index + 1}</span>
-                <p className="mt-2 font-bold">{step}</p>
+              ['/step1.jpeg', 'Step 1: Plan your ride'],
+              ['/step2.jpeg', 'Step 2: Check the fare'],
+              ['/step3.jpeg', 'Step 3: Confirm booking'],
+            ].map(([image, alt]) => (
+              <li key={image}>
+                <img src={image} alt={alt} className="mx-auto block h-auto w-full max-w-sm rounded-2xl" loading="lazy" />
               </li>
             ))}
           </ol>
@@ -229,8 +233,8 @@ export default function Home() {
       </section>
 
       <section id="contact" className="bg-brand px-4 py-9 text-center text-ink">
-        <h2 className="text-2xl font-extrabold">Need help planning your ride?</h2>
-        <p className="mt-2">Call us anytime: <a className="font-extrabold underline underline-offset-2" href="tel:+918178010713">+91 81780 10713</a></p>
+        <h2 className="text-2xl font-extrabold">Your next trip is just a call away</h2>
+        <p className="mt-2">Call us anytime: <a className="font-extrabold text-green-800 underline underline-offset-2" href="tel:+918178010713">+91 81780 10713</a></p>
       </section>
     </main>
   )

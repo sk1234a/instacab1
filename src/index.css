@@ -12,4 +12,8 @@ body { @apply font-sans text-ink bg-white antialiased; }
 .call-action { background-color: #22c55e; color: #fff; }
 .call-action:hover { background-color: #16a34a; }
 .call-action:focus-visible { outline-color: #22c55e; }
+.fare-board-toggle > summary::-webkit-details-marker { display: none; }
+.fare-board-minus,
+.fare-board-toggle[open] .fare-board-plus { display: none; }
+.fare-board-toggle[open] .fare-board-minus { display: inline; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -140,26 +140,51 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="local-fares" className="bg-mist py-10 md:py-14">
+        <div className="mx-auto max-w-6xl px-4">
+          <p className="text-sm font-extrabold uppercase tracking-[.16em] text-brand">Local rentals</p>
+          <h2 className="mt-1 text-2xl font-extrabold md:text-3xl">Hourly cab fare board</h2>
+          <p className="mt-2 text-sm text-slate-600">View starting fares for different cars and rental durations.</p>
+          <details className="fare-board-toggle mt-5">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-4 py-3 font-extrabold shadow-sm">
+              <span>Show local rental rates</span>
+              <span className="text-2xl leading-none text-brand" aria-hidden="true">
+                <span className="fare-board-plus">+</span>
+                <span className="fare-board-minus">−</span>
+              </span>
+            </summary>
+            <div className="pt-4">
+              <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-ink p-2" role="region" aria-label="Scrollable hourly cab fare board" tabIndex="0">
+                <img
+                  src="/board.jpeg"
+                  alt="Hourly local cab fare board showing starting rates by car type and rental duration"
+                  width="1600"
+                  height="936"
+                  className="block h-auto w-[960px] max-w-none rounded-lg lg:w-full lg:max-w-full"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs text-slate-600">On mobile, swipe the board sideways to read all fares. Open the full-size image to zoom in.</p>
+                <a href="/board.jpeg" target="_blank" rel="noreferrer" className="inline-flex min-h-11 shrink-0 items-center font-extrabold text-ink underline underline-offset-2">Open full-size board</a>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
       <section className="bg-mist py-10 md:py-14">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-2xl font-extrabold md:text-3xl">A few more reasons to ride with us</h2>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <article className="rounded-xl bg-white p-5">
-              <h3 className="font-extrabold">No booking charge</h3>
-              <p className="mt-2 text-sm text-slate-600">Request a cab without an upfront booking fee. Your trip fare is separate.</p>
-              <img src="/verified.jpeg" alt="Verified drivers" className="mt-4 h-auto w-full rounded-xl" loading="lazy" />
-            </article>
-            <article className="rounded-xl bg-white p-5">
-              <h3 className="font-extrabold">Chardham cab packages</h3>
-              <p className="mt-2 text-sm text-slate-600">Ask our team about a cab and itinerary for your Chardham journey.</p>
-              <a href={waLink('Hi Instacab, please share details of your Chardham cab packages.')} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 items-center text-sm font-extrabold text-ink hover:text-brand">Ask on WhatsApp <span className="ml-1" aria-hidden="true">→</span></a>
-              <img src="/details.jpeg" alt="Fare details upfront" className="mt-4 h-auto w-full rounded-xl" loading="lazy" />
-            </article>
-            <article className="rounded-xl bg-white p-5">
-              <h3 className="font-extrabold">Free cancellation</h3>
-              <p className="mt-2 text-sm text-slate-600">Request cancellation up to 1 hour before your trip for free cancellation.</p>
-              <img src="/cancel.jpeg" alt="Free cancellation up to one hour before your trip" className="mt-4 h-auto w-full rounded-xl" loading="lazy" />
-            </article>
+          <div className="mt-6 grid justify-items-center gap-4 sm:grid-cols-3">
+            {[
+              ['/verified.jpeg', 'Verified drivers'],
+              ['/details.jpeg', 'Fare details upfront'],
+              ['/cancel.jpeg', 'Free cancellation'],
+            ].map(([image, alt]) => (
+              <img key={image} src={image} alt={alt} className="h-auto w-full max-w-[220px] rounded-xl md:max-w-[240px]" loading="lazy" />
+            ))}
           </div>
         </div>
       </section>
@@ -213,7 +238,7 @@ export default function Home() {
               ['/step3.jpeg', 'Step 3: Confirm booking'],
             ].map(([image, alt]) => (
               <li key={image}>
-                <img src={image} alt={alt} className="mx-auto block h-auto w-full max-w-sm rounded-2xl" loading="lazy" />
+                <img src={image} alt={alt} className="mx-auto block h-auto w-full max-w-[220px] rounded-2xl md:max-w-[240px]" loading="lazy" />
               </li>
             ))}
           </ol>
